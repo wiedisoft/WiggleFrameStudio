@@ -1,25 +1,15 @@
 import re
 
 import resources.core as core
-from ui.splash_screen import SplashScreen
+from utils.logger import setup_logger
+
+logger = setup_logger(__name__)
 
 
-def check_frames(splash: SplashScreen, logger):
+def check_frames():
     directory = core.config.frames.export_directory
     directory.mkdir(parents=True, exist_ok=True)
-    if any(directory.iterdir()):
-        logger.info("Frames directory is not empty")
-        match (splash.show_dialog("splash_screen.frames_exists")):
-            case "quit":
-                logger.info("User chose to quit")
-                exit()
-            case "backspace":
-                logger.info("User chose to start a new movie; deleting existing frames")
-                return delete_files(logger)
-            case "return":
-                logger.info("User chose to resume last movie; keeping existing frames")
-                return get_last_frame_number(logger)
-    return 0
+    return len(list(directory.glob("frame_*.jpg")))
 
 
 def count_frames():
@@ -27,7 +17,7 @@ def count_frames():
     return len(list(directory.glob("frame_*.jpg")))
 
 
-def delete_files(logger):
+def delete_files():
     directory = core.config.frames.export_directory
     if directory.exists() and directory.is_dir():
         for file in directory.iterdir():
@@ -39,7 +29,7 @@ def delete_files(logger):
     return 0
 
 
-def delete_last_frame(logger):
+def delete_last_frame():
     directory = core.config.frames.export_directory
     try:
         files = [f for f in directory.iterdir() if f.is_file()]
@@ -55,7 +45,7 @@ def delete_last_frame(logger):
         return False
 
 
-def get_last_frame_number(logger):
+def get_last_frame_number():
     directory = core.config.frames.export_directory
     if not directory.exists():
         logger.info("Frames directory is empty, no action needed")

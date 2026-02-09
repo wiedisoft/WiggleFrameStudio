@@ -17,8 +17,8 @@ class ColorFormatter(logging.Formatter):
         message = super().format(record)
 
         levelname_colored = (f"{self.BOLD}"
-                             f"{self.COLORS.get(record.levelname, self.RESE
-                             T)}{record.levelname}{self.RESET}")
+                             f"{self.COLORS.get(record.levelname, self.RESET)}"
+                             f"{record.levelname}{self.RESET}")
         message = message.replace(record.levelname, levelname_colored)
 
         name_colored = f"{self.BOLD}{self.NAME_COLOR}{record.name}{self.RESET}"

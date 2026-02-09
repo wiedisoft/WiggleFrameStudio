@@ -11,7 +11,7 @@ class FrameView(UIComponent):
         scale=0.8,
         border_width=8,
         border_radius=15,
-        border_color=styles.FONT_COLOR_TITLE,
+        border_color=styles.COLOR_TITLE,
         x=0,
         y=0,
         visible=True,
@@ -31,7 +31,7 @@ class FrameView(UIComponent):
         self._cached_surface = None
 
     def set_frame(self, frame):
-        self.frame = frame
+        self.frame = frame[:, ::-1]
 
     @staticmethod
     def numpy_to_surface(frame):

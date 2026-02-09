@@ -13,7 +13,7 @@ class FramePlayerView(UIComponent):
         scale=0.8,
         border_width=8,
         border_radius=15,
-        border_color=styles.FONT_COLOR_TITLE,
+        border_color=styles.COLOR_TITLE,
         x=0,
         y=0,
         visible=True,
@@ -53,6 +53,7 @@ class FramePlayerView(UIComponent):
         return loaded
 
     def reset(self):
+        self.frames = self._load_frames()
         self.current_index = 0
         self.last_frame_time = time.time()
 
@@ -83,6 +84,11 @@ class FramePlayerView(UIComponent):
     def draw(self, surface):
         if not self.visible or not self.frames:
             return
+
+        new_frames = self._load_frames()
+        if len(new_frames) != len(self.frames):
+            self.frames = new_frames
+            self.current_index = 0
 
         self._advance_frame()
 

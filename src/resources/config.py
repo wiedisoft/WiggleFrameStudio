@@ -25,6 +25,7 @@ class AppConfig:
     frames: Frames
     movies: Movies
     language: str
+    input_mode: str
 
 
 class Config:
@@ -55,7 +56,8 @@ class Config:
                 Config.require(movies_raw, "frames_per_second"),
                 Config.require(movies_raw, "filename"),
             ),
-            language=raw.get("language", "en")
+            language=raw.get("language", "en"),
+            input_mode=raw.get("input_mode", "keyboard")
         )
 
     @staticmethod

@@ -19,6 +19,7 @@ class MainGUI:
         self.screen = screen
         self.export_progress = None
         self.clock = pygame.time.Clock()
+        self.show_progressbar = False
 
         self.capture_mode = True
         self.frame_view = FrameView(x=0.5, y=0.5, centered=True)
@@ -27,10 +28,11 @@ class MainGUI:
         self.movie_information = TextBox(
             core.translate.t("main_ui.movie_information", count=frames,
                              length=get_movie_length(frames)),
-            styles.FONT_TINY,
-            styles.FONT_COLOR_TITLE,
+            font_path=styles.FONT,
+            font_size=styles.FONT_SMALL,
+            color=styles.COLOR_TITLE,
             x=0.1,
-            y=0.11,
+            y=0.105,
             centered=False)
 
         self.frame_player_view = FramePlayerView(x=0.5, y=0.5, centered=True,
@@ -38,11 +40,12 @@ class MainGUI:
 
         self.title = TextBox(
             "WiggleFrameStudio",
-            styles.FONT_SUB_TITLE,
-            styles.COLOR_HIGHLIGHT,
-            x=0.5,
-            y=0.05,
-            outline_color=styles.FONT_COLOR_TITLE,
+            font_path=styles.FONT,
+            font_size=styles.FONT_REGULAR,
+            color=styles.COLOR_HIGHLIGHT,
+            x=0.75,
+            y=0.06,
+            outline_color=styles.COLOR_TITLE,
             outline_width=8,
             centered=True)
 
@@ -59,8 +62,9 @@ class MainGUI:
 
         self.status_text = TextBox(
             "status",
-            styles.FONT_REGULAR,
-            styles.FONT_COLOR_TITLE,
+            font_path=styles.FONT,
+            font_size=styles.FONT_SMALL,
+            color=styles.COLOR_TITLE,
             x=0.5,
             y=0.9,
             centered=True
@@ -83,7 +87,7 @@ class MainGUI:
         self.movie_information.draw(self.screen)
         self.title.draw(self.screen)
 
-        if self.progress_bar.progress is not None:
+        if self.show_progressbar:
             self.progress_bar.draw(self.screen)
             self.status_text.draw(self.screen)
 

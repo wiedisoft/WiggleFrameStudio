@@ -11,3 +11,8 @@ de:
     successfully_saved: "Film erfolgreich gespeichert"
     movie_information: "{count} Bilder – der Film wird ungefähr {length} Sekunden lang"
     movie_preview: "Filmvorschau (Bild {current} / {total})"
+    delete_project_dialog: "Sollen wirklich alle aufgenommenen Bilder gelöscht werden?"
+    yes_no: "RETURN - Fortsetzen, BACKSPACE - Abbrechen"
+  dialogs:
+    frames_exists: "Frames-Ordner ist nicht leer. Soll der letzte Film fortgesetzt werden?"
+    yes_no: "{button_yes}  Fortsetzen     {button_no}  Abbrechen"
